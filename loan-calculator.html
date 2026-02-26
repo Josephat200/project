@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Calculator - Velocity Car Ventures</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-car-side"></i>
+                <span>Velocity Car Ventures</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gallery.html">Our Cars</a></li>
+                <li><a href="test-drive.html">Book Test Drive</a></li>
+                <li><a href="loan-calculator.html" class="active">Loan Calculator</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button id="darkModeToggle" class="dark-mode-btn">
+                    <i class="fas fa-moon"></i>
+                </button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Auto Loan Calculator</h1>
+            <p>Calculate your monthly payments and plan your budget</p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section">
+        <div class="container">
+            <div class="calculator-intro">
+                <h2>Plan Your Investment</h2>
+                <p>Use our interactive loan calculator to estimate your monthly payments and total cost. Adjust the parameters to find a payment plan that fits your budget.</p>
+            </div>
+
+            <div class="calculator-container">
+                <div class="calculator-inputs">
+                    <h3><i class="fas fa-calculator"></i> Loan Details</h3>
+                    
+                    <div class="input-group">
+                        <label for="vehiclePrice">Vehicle Price (USD) *</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">$</span>
+                            <input type="number" id="vehiclePrice" value="50000" min="1000" max="1000000" step="1000">
+                        </div>
+                        <input type="range" id="priceSlider" min="1000" max="500000" value="50000" step="1000" class="slider">
+                        <div class="range-labels">
+                            <span>$1K</span>
+                            <span>$500K</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="downPayment">Down Payment (USD) *</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">$</span>
+                            <input type="number" id="downPayment" value="10000" min="0" step="1000">
+                        </div>
+                        <input type="range" id="downSlider" min="0" max="100000" value="10000" step="1000" class="slider">
+                        <div class="range-labels">
+                            <span>$0</span>
+                            <span id="downPaymentMax">$100K</span>
+                        </div>
+                        <small class="helper-text">Down payment: <span id="downPaymentPercent">20</span>%</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="interestRate">Annual Interest Rate (%) *</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">%</span>
+                            <input type="number" id="interestRate" value="7.5" min="0" max="30" step="0.1">
+                        </div>
+                        <input type="range" id="rateSlider" min="0" max="30" value="7.5" step="0.1" class="slider">
+                        <div class="range-labels">
+                            <span>0%</span>
+                            <span>30%</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="loanTerm">Loan Term (Years) *</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon"><i class="fas fa-calendar"></i></span>
+                            <input type="number" id="loanTerm" value="5" min="1" max="10" step="1">
+                        </div>
+                        <input type="range" id="termSlider" min="1" max="10" value="5" step="1" class="slider">
+                        <div class="range-labels">
+                            <span>1 year</span>
+                            <span>10 years</span>
+                        </div>
+                        <small class="helper-text">Total months: <span id="totalMonths">60</span></small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="tradeInValue">Trade-in Value (Optional)</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">$</span>
+                            <input type="number" id="tradeInValue" value="0" min="0" step="1000">
+                        </div>
+                    </div>
+
+                    <button id="calculateBtn" class="btn btn-primary btn-large">
+                        <i class="fas fa-calculator"></i> Calculate Payment
+                    </button>
+                </div>
+
+                <div class="calculator-results">
+                    <h3><i class="fas fa-chart-line"></i> Your Results</h3>
+                    
+                    <div class="result-card highlight">
+                        <div class="result-label">Monthly Payment</div>
+                        <div class="result-value" id="monthlyPayment">$0.00</div>
+                    </div>
+
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <div class="result-label">Total Loan Amount</div>
+                            <div class="result-value" id="loanAmount">$0.00</div>
+                        </div>
+
+                        <div class="result-card">
+                            <div class="result-label">Total Interest</div>
+                            <div class="result-value" id="totalInterest">$0.00</div>
+                        </div>
+
+                        <div class="result-card">
+                            <div class="result-label">Total Amount Paid</div>
+                            <div class="result-value" id="totalAmount">$0.00</div>
+                        </div>
+
+                        <div class="result-card">
+                            <div class="result-label">Total with Down Payment</div>
+                            <div class="result-value" id="totalWithDown">$0.00</div>
+                        </div>
+                    </div>
+
+                    <div class="payment-breakdown">
+                        <h4>Payment Breakdown</h4>
+                        <div class="breakdown-chart">
+                            <div class="chart-bar">
+                                <div class="bar-principal" id="principalBar" style="width: 70%;">
+                                    <span class="bar-label">Principal</span>
+                                </div>
+                                <div class="bar-interest" id="interestBar" style="width: 30%;">
+                                    <span class="bar-label">Interest</span>
+                                </div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color principal"></span>
+                                    <span>Principal: <strong id="principalPercent">0%</strong></span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color interest"></span>
+                                    <span>Interest: <strong id="interestPercent">0%</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="amortization-summary">
+                        <h4>Payment Schedule Summary</h4>
+                        <table class="summary-table">
+                            <tr>
+                                <td>First Payment Date:</td>
+                                <td id="firstPayment">-</td>
+                            </tr>
+                            <tr>
+                                <td>Last Payment Date:</td>
+                                <td id="lastPayment">-</td>
+                            </tr>
+                            <tr>
+                                <td>Total Payments:</td>
+                                <td id="totalPayments">-</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-outline" onclick="window.print()">
+                            <i class="fas fa-print"></i> Print Results
+                        </button>
+                        <a href="contact.html" class="btn btn-secondary">
+                            <i class="fas fa-comments"></i> Discuss Financing
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financing Info Section -->
+    <section class="financing-info">
+        <div class="container">
+            <h2 class="section-title">Flexible Financing Options</h2>
+            <p class="section-subtitle">We work with multiple banks and financial institutions to get you the best rates</p>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-percent"></i>
+                    </div>
+                    <h4>Competitive Rates</h4>
+                    <p>Interest rates starting from as low as 5.9% APR for qualified buyers with excellent credit.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4>Multiple Lenders</h4>
+                    <p>We partner with over 15 financial institutions to find you the best financing deal.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>Quick Approval</h4>
+                    <p>Get pre-approved in minutes with our streamlined online application process.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h4>Flexible Terms</h4>
+                    <p>Choose loan terms from 12 to 84 months to match your budget and preferences.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h4>Trade-In Welcome</h4>
+                    <p>Use your current vehicle's value toward your down payment and reduce your loan amount.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h4>Transparent Process</h4>
+                    <p>No hidden fees, clear terms, and honest communication throughout the financing process.</p>
+                </div>
+            </div>
+
+            <div class="cta-box">
+                <h3>Ready to Get Pre-Approved?</h3>
+                <p>Contact our financing specialists today to discuss your options</p>
+                <a href="contact.html" class="btn btn-primary">Contact Financing Team</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Velocity Car Ventures</h3>
+                    <p>Your trusted partner in luxury and performance automotive excellence since 2024.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="gallery.html">Our Cars</a></li>
+                        <li><a href="test-drive.html">Book Test Drive</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Our Directors</h4>
+                    <ul>
+                        <li><a href="directors/abraham.html">Abraham Murimi Njomo</a></li>
+                        <li><a href="directors/raymond.html">Raymond Gerald Murimi</a></li>
+                        <li><a href="directors/martin.html">Muindi Martin Kioko</a></li>
+                        <li><a href="directors/samuel.html">Kimanthi Samuel Mwai</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</li>
+                        <li><i class="fas fa-phone"></i> +254 700 000 000</li>
+                        <li><i class="fas fa-envelope"></i> info@velocitycarventures.com</li>
+                        <li><i class="fas fa-clock"></i> Mon - Sat: 8AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Velocity Car Ventures. All rights reserved. | Designed for SSE 2210 Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/loan-calculator.js"></script>
+</body>
+</html>

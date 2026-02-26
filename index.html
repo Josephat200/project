@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Car Ventures - Premier Automotive Dealership</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-car-side"></i>
+                <span>Velocity Car Ventures</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="test-drive.html">Book Test Drive</a></li>
+                <li><a href="loan-calculator.html">Loan Calculator</a></li>
+                <li>
+                    <button id="darkModeToggle" class="dark-mode-btn" title="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to Velocity Car Ventures</h1>
+            <p class="hero-subtitle">Where Performance Meets Luxury</p>
+            <p class="hero-description">Discover our exclusive collection of high-performance luxury vehicles and cutting-edge electric cars</p>
+            <div class="hero-buttons">
+                <a href="gallery.html" class="btn btn-primary">Explore Our Collection</a>
+                <a href="test-drive.html" class="btn btn-secondary">Book a Test Drive</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Vehicle Categories</h2>
+            <div class="category-grid">
+                <div class="category-card" data-category="luxury">
+                    <div class="category-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Luxury Sedans</h3>
+                    <p>Experience unparalleled comfort and sophistication</p>
+                    <a href="gallery.html?category=sedan" class="category-link">View Collection <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card" data-category="suv">
+                    <div class="category-icon">
+                        <i class="fas fa-truck-monster"></i>
+                    </div>
+                    <h3>Premium SUVs</h3>
+                    <p>Power and elegance for every adventure</p>
+                    <a href="gallery.html?category=suv" class="category-link">View Collection <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card" data-category="supercar">
+                    <div class="category-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Supercars</h3>
+                    <p>Ultimate performance machines for enthusiasts</p>
+                    <a href="gallery.html?category=supercar" class="category-link">View Collection <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card" data-category="electric">
+                    <div class="category-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Electric Vehicles</h3>
+                    <p>The future of sustainable luxury driving</p>
+                    <a href="gallery.html?category=electric" class="category-link">View Collection <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Vehicles -->
+    <section class="featured-vehicles">
+        <div class="container">
+            <h2 class="section-title">Featured Vehicles</h2>
+            <div class="vehicle-slider" id="featuredSlider">
+                <!-- Vehicles will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose-us">
+        <div class="container">
+            <h2 class="section-title">Why Choose Velocity Car Ventures?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Premium Quality</h3>
+                    <p>Every vehicle is thoroughly inspected and certified to meet our highest standards</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Expert Service</h3>
+                    <p>Our experienced team provides personalized assistance throughout your journey</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Extended Warranty</h3>
+                    <p>Comprehensive warranty coverage for your peace of mind</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>Flexible Financing</h3>
+                    <p>Competitive rates and customized payment plans to suit your budget</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Experience Excellence?</h2>
+                <p>Schedule your test drive today and discover the perfect vehicle for your lifestyle</p>
+                <a href="test-drive.html" class="btn btn-primary btn-large">Book Your Test Drive</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Velocity Car Ventures</h3>
+                    <p>Your premier destination for luxury and high-performance vehicles.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="test-drive.html">Test Drive</a></li>
+                        <li><a href="loan-calculator.html">Loan Calculator</a></li>
+                        <li><a href="gallery.html">View Inventory</a></li>
+                        <li><a href="about.html#directors">Meet Our Directors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +254 700 123 456</li>
+                        <li><i class="fas fa-envelope"></i> info@velocitycarventures.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Velocity Car Ventures. All rights reserved. | SSE 2210 Client-Side Programming Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cars-data.js"></script>
+</body>
+</html>

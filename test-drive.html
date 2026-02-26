@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Test Drive - Velocity Car Ventures</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-car-side"></i>
+                <span>Velocity Car Ventures</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gallery.html">Our Cars</a></li>
+                <li><a href="test-drive.html" class="active">Book Test Drive</a></li>
+                <li><a href="loan-calculator.html">Loan Calculator</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button id="darkModeToggle" class="dark-mode-btn">
+                    <i class="fas fa-moon"></i>
+                </button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Book a Test Drive</h1>
+            <p>Experience your dream car firsthand</p>
+        </div>
+    </section>
+
+    <!-- Test Drive Form Section -->
+    <section class="test-drive-section">
+        <div class="container">
+            <div class="test-drive-intro">
+                <h2>Ready to Experience Excellence?</h2>
+                <p>Schedule your test drive today and feel the thrill of driving a premium vehicle. Our expert team will guide you through every feature and answer all your questions.</p>
+                <div class="benefits">
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>No obligation test drive</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Expert guidance included</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Flexible scheduling</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Compare multiple models</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="testDriveForm" class="test-drive-form">
+                <div class="form-section">
+                    <h3><i class="fas fa-user"></i> Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+254 700 000 000">
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-car"></i> Vehicle Preference</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicleCategory">Vehicle Category *</label>
+                            <select id="vehicleCategory" name="vehicleCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="suv">Premium SUV</option>
+                                <option value="sedan">Luxury Sedan</option>
+                                <option value="supercar">Supercar</option>
+                                <option value="electric">Electric Vehicle</option>
+                            </select>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleModel">Preferred Model</label>
+                            <select id="vehicleModel" name="vehicleModel">
+                                <option value="">Select a category first</option>
+                            </select>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalModels">Additional Models of Interest</label>
+                        <input type="text" id="additionalModels" name="additionalModels" placeholder="e.g., BMW X5, Mercedes E-Class">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Schedule Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="testDate">Preferred Date *</label>
+                            <input type="date" id="testDate" name="testDate" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="testTime">Preferred Time *</label>
+                            <select id="testTime" name="testTime" required>
+                                <option value="">Select Time</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                            </select>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-user-check"></i> Driver Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="licenseNumber">Driver's License Number *</label>
+                            <input type="text" id="licenseNumber" name="licenseNumber" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="licenseExpiry">License Expiry Date *</label>
+                            <input type="date" id="licenseExpiry" name="licenseExpiry" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="drivingExperience">Years of Driving Experience *</label>
+                        <select id="drivingExperience" name="drivingExperience" required>
+                            <option value="">Select Experience</option>
+                            <option value="1-2">1-2 years</option>
+                            <option value="3-5">3-5 years</option>
+                            <option value="6-10">6-10 years</option>
+                            <option value="10+">10+ years</option>
+                        </select>
+                        <span class="error-message"></span>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-comment"></i> Additional Information</h3>
+                    <div class="form-group">
+                        <label for="purchaseTimeline">Purchase Timeline</label>
+                        <select id="purchaseTimeline" name="purchaseTimeline">
+                            <option value="">Select Timeline</option>
+                            <option value="immediate">Immediately</option>
+                            <option value="1-month">Within 1 month</option>
+                            <option value="3-months">Within 3 months</option>
+                            <option value="6-months">Within 6 months</option>
+                            <option value="exploring">Just exploring</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialRequests">Special Requests or Questions</label>
+                        <textarea id="specialRequests" name="specialRequests" rows="4" placeholder="Any specific features you'd like to explore or questions you have..."></textarea>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="tradeIn" name="tradeIn">
+                            I'm interested in trading in my current vehicle
+                        </label>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="financing" name="financing">
+                            I'm interested in financing options
+                        </label>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="terms" name="terms" required>
+                            I agree to the terms and conditions and confirm that I have a valid driver's license *
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <i class="fas fa-calendar-check"></i> Book Test Drive
+                    </button>
+                    <button type="reset" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                </div>
+
+                <div id="submitSuccess" class="success-message" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Booking Confirmed!</h3>
+                    <p>Thank you for booking a test drive with Velocity Car Ventures. We've sent a confirmation email with all the details. Our team will contact you shortly to confirm your appointment.</p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Why Test Drive Section -->
+    <section class="why-test-drive">
+        <div class="container">
+            <h2 class="section-title">Why Test Drive With Us?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Fully Insured</h4>
+                    <p>All test drives are fully covered by comprehensive insurance</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h4>Expert Guidance</h4>
+                    <p>Experienced sales professionals accompany you throughout</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-route"></i>
+                    <h4>Real Road Experience</h4>
+                    <p>Test drive on various road conditions to truly feel the car</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h4>No Pressure</h4>
+                    <p>Take your time, ask questions, and make an informed decision</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Velocity Car Ventures</h3>
+                    <p>Your trusted partner in luxury and performance automotive excellence since 2024.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="gallery.html">Our Cars</a></li>
+                        <li><a href="test-drive.html">Book Test Drive</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Our Directors</h4>
+                    <ul>
+                        <li><a href="directors/abraham.html">Abraham Murimi Njomo</a></li>
+                        <li><a href="directors/raymond.html">Raymond Gerald Murimi</a></li>
+                        <li><a href="directors/martin.html">Muindi Martin Kioko</a></li>
+                        <li><a href="directors/samuel.html">Kimanthi Samuel Mwai</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</li>
+                        <li><i class="fas fa-phone"></i> +254 700 000 000</li>
+                        <li><i class="fas fa-envelope"></i> info@velocitycarventures.com</li>
+                        <li><i class="fas fa-clock"></i> Mon - Sat: 8AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Velocity Car Ventures. All rights reserved. | Designed for SSE 2210 Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cars-data.js"></script>
+    <script src="js/test-drive.js"></script>
+</body>
+</html>
